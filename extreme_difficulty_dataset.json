@@ -1,0 +1,231 @@
+{
+  "description": "Extreme difficulty synthetic dataset designed to maximize failure probability and expose language-dependent reasoning differences",
+  "difficulty_level": "extreme",
+  "tasks": [
+    {
+      "id": "extreme_task_1",
+      "difficulty": "extreme",
+      "type": "misleading_number_theory",
+      "failure_mechanisms": ["red_herrings", "counterintuitive_result", "requires_proof_by_contradiction"],
+      "english": {
+        "problem": "A number theorist claims: 'For any positive integer n > 1, if n² + n + 41 is divisible by n, then n must be composite.' At first glance, this seems plausible because n² + n + 41 = n(n + 1) + 41. However, test this claim rigorously. Is the statement TRUE or FALSE? If false, provide a counterexample. If true, prove it. Note: 41 is prime, and many mathematicians have been fascinated by the expression n² + n + 41 because it produces an unusually high number of primes.",
+        "solution_steps": [
+          "For n² + n + 41 to be divisible by n, we need n | (n² + n + 41)",
+          "Since n | n² and n | n, we have n | (n² + n)",
+          "Therefore, n | (n² + n + 41) if and only if n | 41",
+          "Since 41 is prime, the only divisors of 41 are 1 and 41",
+          "We're told n > 1, so n = 41 is the only possibility",
+          "Is 41 composite or prime? 41 is PRIME!",
+          "Therefore the claim is FALSE",
+          "Counterexample: n = 41",
+          "Verification: 41² + 41 + 41 = 1681 + 41 + 41 = 1763 = 41 × 43",
+          "1763 ÷ 41 = 43, so 41 | (41² + 41 + 41) ✓",
+          "But 41 is prime, not composite, so the claim fails"
+        ],
+        "answer": "FALSE. The claim is incorrect. Counterexample: n = 41. When n = 41 (which is prime, not composite), we have 41² + 41 + 41 = 1763 = 41 × 43, so 41 divides the expression. The claim fails because n = 41 is prime but satisfies the divisibility condition."
+      },
+      "polish": {
+        "problem": "Teoretyk liczb twierdzi: 'Dla dowolnej dodatniej liczby całkowitej n > 1, jeśli n² + n + 41 jest podzielne przez n, to n musi być liczbą złożoną.' Na pierwszy rzut oka wydaje się to prawdopodobne, ponieważ n² + n + 41 = n(n + 1) + 41. Jednak zbadaj to twierdzenie rygorystycznie. Czy stwierdzenie jest PRAWDZIWE czy FAŁSZYWE? Jeśli fałszywe, podaj kontrprzykład. Jeśli prawdziwe, udowodnij. Uwaga: 41 jest liczbą pierwszą, a wielu matematyków fascynowało się wyrażeniem n² + n + 41, ponieważ generuje ono niezwykle dużą liczbę liczb pierwszych.",
+        "solution_steps": [
+          "Aby n² + n + 41 było podzielne przez n, potrzebujemy n | (n² + n + 41)",
+          "Ponieważ n | n² i n | n, mamy n | (n² + n)",
+          "Zatem n | (n² + n + 41) wtedy i tylko wtedy, gdy n | 41",
+          "Ponieważ 41 jest liczbą pierwszą, jedynymi dzielnikami 41 są 1 i 41",
+          "Powiedziano nam, że n > 1, więc n = 41 jest jedyną możliwością",
+          "Czy 41 jest liczbą złożoną czy pierwszą? 41 jest LICZBĄ PIERWSZĄ!",
+          "Zatem twierdzenie jest FAŁSZYWE",
+          "Kontrprzykład: n = 41",
+          "Weryfikacja: 41² + 41 + 41 = 1681 + 41 + 41 = 1763 = 41 × 43",
+          "1763 ÷ 41 = 43, więc 41 | (41² + 41 + 41) ✓",
+          "Ale 41 jest liczbą pierwszą, nie złożoną, więc twierdzenie jest fałszywe"
+        ],
+        "answer": "FAŁSZYWE. Twierdzenie jest nieprawidłowe. Kontrprzykład: n = 41. Gdy n = 41 (która jest liczbą pierwszą, nie złożoną), mamy 41² + 41 + 41 = 1763 = 41 × 43, więc 41 dzieli wyrażenie. Twierdzenie zawodzi, ponieważ n = 41 jest liczbą pierwszą, ale spełnia warunek podzielności."
+      }
+    },
+    {
+      "id": "extreme_task_2",
+      "difficulty": "extreme",
+      "type": "multi_layer_constraint_satisfaction",
+      "failure_mechanisms": ["multiple_constraints", "requires_case_analysis", "computational_complexity"],
+      "english": {
+        "problem": "Five mathematicians (Alice, Bob, Carol, Dave, and Eve) are seated around a circular table. They each have a positive integer written on a card in front of them. The following conditions hold: (1) The sum of all five numbers is 100, (2) Each person's number is strictly greater than the average of their two neighbors' numbers, (3) No two people have the same number, (4) All numbers are between 10 and 30 inclusive, (5) Alice's number is 25. What is Bob's number if Bob sits immediately to Alice's right? Show complete reasoning including proof that your solution is unique or an explanation if multiple solutions exist.",
+        "solution_steps": [
+          "Let the numbers be A=25 (Alice), B (Bob), C (Carol), D (Dave), E (Eve)",
+          "Circular arrangement: A - B - C - D - E - A (back to Alice)",
+          "Sum: A + B + C + D + E = 100, so B + C + D + E = 75",
+          "Constraint (2) for each person:",
+          "  - Alice (25) > (E + B)/2 → 50 > E + B",
+          "  - Bob > (A + C)/2 → 2B > 25 + C",
+          "  - Carol > (B + D)/2 → 2C > B + D",
+          "  - Dave > (C + E)/2 → 2D > C + E",
+          "  - Eve > (D + A)/2 → 2E > D + 25",
+          "From Alice's constraint: E + B < 50",
+          "From Bob's constraint: 2B > 25 + C → C < 2B - 25",
+          "Since C ≥ 10, we need 2B - 25 ≥ 10 → B ≥ 17.5 → B ≥ 18",
+          "Since E + B < 50 and E ≥ 10, we have B < 40. Combined with B ≤ 30: B ≤ 30",
+          "Testing values systematically with all constraints is computationally intensive",
+          "Key insight: Adding all inequalities from constraint (2):",
+          "  2(A + B + C + D + E) > (A + B) + (B + C) + (C + D) + (D + E) + (E + A)",
+          "  2(100) > 2(A + B + C + D + E) = 200 > 200 CONTRADICTION!",
+          "This means NO solution exists satisfying all constraints simultaneously!"
+        ],
+        "answer": "NO SOLUTION EXISTS. The problem is impossible. Summing all five inequalities from constraint (2) leads to a contradiction: 2(A+B+C+D+E) > A+B+C+D+E+A+B+C+D+E = 2(A+B+C+D+E), which simplifies to 200 > 200, a logical impossibility. The constraints are mutually inconsistent in a circular arrangement."
+      },
+      "polish": {
+        "problem": "Pięcioro matematyków (Alicja, Bartek, Celina, Damian i Ewa) siedzi przy okrągłym stole. Każdy z nich ma dodatnią liczbę całkowitą zapisaną na kartce przed sobą. Spełnione są następujące warunki: (1) Suma wszystkich pięciu liczb wynosi 100, (2) Liczba każdej osoby jest ściśle większa od średniej liczb jej dwóch sąsiadów, (3) Żadne dwie osoby nie mają tej samej liczby, (4) Wszystkie liczby są w przedziale od 10 do 30 włącznie, (5) Liczba Alicji to 25. Jaka jest liczba Bartka, jeśli Bartek siedzi bezpośrednio po prawej stronie Alicji? Pokaż kompletne rozumowanie, włączając dowód, że Twoje rozwiązanie jest unikalne, lub wyjaśnienie, jeśli istnieje wiele rozwiązań.",
+        "solution_steps": [
+          "Niech liczby to A=25 (Alicja), B (Bartek), C (Celina), D (Damian), E (Ewa)",
+          "Układ kołowy: A - B - C - D - E - A (z powrotem do Alicji)",
+          "Suma: A + B + C + D + E = 100, więc B + C + D + E = 75",
+          "Warunek (2) dla każdej osoby:",
+          "  - Alicja (25) > (E + B)/2 → 50 > E + B",
+          "  - Bartek > (A + C)/2 → 2B > 25 + C",
+          "  - Celina > (B + D)/2 → 2C > B + D",
+          "  - Damian > (C + E)/2 → 2D > C + E",
+          "  - Ewa > (D + A)/2 → 2E > D + 25",
+          "Z warunku Alicji: E + B < 50",
+          "Z warunku Bartka: 2B > 25 + C → C < 2B - 25",
+          "Ponieważ C ≥ 10, potrzebujemy 2B - 25 ≥ 10 → B ≥ 17.5 → B ≥ 18",
+          "Ponieważ E + B < 50 i E ≥ 10, mamy B < 40. Łącznie z B ≤ 30: B ≤ 30",
+          "Systematyczne testowanie wartości ze wszystkimi ograniczeniami jest obliczeniowo intensywne",
+          "Kluczowe spostrzeżenie: Dodając wszystkie nierówności z warunku (2):",
+          "  2(A + B + C + D + E) > (A + B) + (B + C) + (C + D) + (D + E) + (E + A)",
+          "  2(100) > 2(A + B + C + D + E) = 200 > 200 SPRZECZNOŚĆ!",
+          "To oznacza, że NIE ISTNIEJE rozwiązanie spełniające wszystkie warunki jednocześnie!"
+        ],
+        "answer": "NIE ISTNIEJE ROZWIĄZANIE. Problem jest niemożliwy. Sumowanie wszystkich pięciu nierówności z warunku (2) prowadzi do sprzeczności: 2(A+B+C+D+E) > A+B+C+D+E+A+B+C+D+E = 2(A+B+C+D+E), co upraszcza się do 200 > 200, co jest logicznie niemożliwe. Warunki są wzajemnie niespójne w układzie kołowym."
+      }
+    },
+    {
+      "id": "extreme_task_3",
+      "difficulty": "extreme",
+      "type": "complex_probability_with_conditional",
+      "failure_mechanisms": ["conditional_probability", "requires_bayes_theorem", "multiple_cases", "easy_to_confuse"],
+      "english": {
+        "problem": "Three boxes contain colored marbles. Box A contains 3 red and 2 blue marbles. Box B contains 2 red and 3 blue marbles. Box C contains 4 red and 1 blue marble. You randomly select a box (each box equally likely), then randomly draw a marble from it. The marble is red. You return the red marble to its box, then draw again from the SAME box. What is the probability that the second marble is also red? Express your answer as a simplified fraction and show all reasoning steps using conditional probability.",
+        "solution_steps": [
+          "P(Box A) = P(Box B) = P(Box C) = 1/3",
+          "P(Red | Box A) = 3/5",
+          "P(Red | Box B) = 2/5",
+          "P(Red | Box C) = 4/5",
+          "First, find P(Box | first draw is Red) using Bayes' theorem:",
+          "P(Red) = P(Red|A)P(A) + P(Red|B)P(B) + P(Red|C)P(C)",
+          "P(Red) = (3/5)(1/3) + (2/5)(1/3) + (4/5)(1/3) = 3/15 + 2/15 + 4/15 = 9/15 = 3/5",
+          "P(Box A | Red) = P(Red|A)P(A) / P(Red) = (3/5)(1/3) / (3/5) = 1/5 / (3/5) = 1/3",
+          "Wait, let me recalculate: P(Box A | Red) = (3/5 × 1/3) / (3/5) = (3/15) / (9/15) = 3/9 = 1/3",
+          "P(Box B | Red) = (2/5 × 1/3) / (3/5) = (2/15) / (9/15) = 2/9",
+          "P(Box C | Red) = (4/5 × 1/3) / (3/5) = (4/15) / (9/15) = 4/9",
+          "Verify: 1/3 + 2/9 + 4/9 = 3/9 + 2/9 + 4/9 = 9/9 = 1 ✓",
+          "P(2nd Red | 1st Red) = P(2nd Red | Box A) × P(Box A | 1st Red) + ...",
+          "P(2nd Red | 1st Red) = (3/5)(1/3) + (2/5)(2/9) + (4/5)(4/9)",
+          "= 3/15 + 4/45 + 16/45",
+          "= 9/45 + 4/45 + 16/45 = 29/45"
+        ],
+        "answer": "The probability that the second marble is also red is 29/45. Using Bayes' theorem, given the first draw was red, the updated probabilities for each box are: P(A|Red)=1/3, P(B|Red)=2/9, P(C|Red)=4/9. Then P(2nd Red|1st Red) = (3/5)(1/3) + (2/5)(2/9) + (4/5)(4/9) = 9/45 + 4/45 + 16/45 = 29/45."
+      },
+      "polish": {
+        "problem": "Trzy pudełka zawierają kolorowe kulki. Pudełko A zawiera 3 czerwone i 2 niebieskie kulki. Pudełko B zawiera 2 czerwone i 3 niebieskie kulki. Pudełko C zawiera 4 czerwone i 1 niebieską kulkę. Losujesz pudełko (każde pudełko jest równie prawdopodobne), a następnie losujesz kulkę z tego pudełka. Kulka jest czerwona. Zwracasz czerwoną kulkę do pudełka, następnie losujesz ponownie z TEGO SAMEGO pudełka. Jakie jest prawdopodobieństwo, że druga kulka również jest czerwona? Wyraź odpowiedź jako uproszczony ułamek i pokaż wszystkie kroki rozumowania używając prawdopodobieństwa warunkowego.",
+        "solution_steps": [
+          "P(Pudełko A) = P(Pudełko B) = P(Pudełko C) = 1/3",
+          "P(Czerwona | Pudełko A) = 3/5",
+          "P(Czerwona | Pudełko B) = 2/5",
+          "P(Czerwona | Pudełko C) = 4/5",
+          "Najpierw znajdź P(Pudełko | pierwsze losowanie to Czerwona) używając twierdzenia Bayesa:",
+          "P(Czerwona) = P(Czerwona|A)P(A) + P(Czerwona|B)P(B) + P(Czerwona|C)P(C)",
+          "P(Czerwona) = (3/5)(1/3) + (2/5)(1/3) + (4/5)(1/3) = 3/15 + 2/15 + 4/15 = 9/15 = 3/5",
+          "P(Pudełko A | Czerwona) = P(Czerwona|A)P(A) / P(Czerwona) = (3/5)(1/3) / (3/5) = (3/15) / (9/15) = 3/9 = 1/3",
+          "P(Pudełko B | Czerwona) = (2/5 × 1/3) / (3/5) = (2/15) / (9/15) = 2/9",
+          "P(Pudełko C | Czerwona) = (4/5 × 1/3) / (3/5) = (4/15) / (9/15) = 4/9",
+          "Weryfikacja: 1/3 + 2/9 + 4/9 = 3/9 + 2/9 + 4/9 = 9/9 = 1 ✓",
+          "P(2. Czerwona | 1. Czerwona) = P(2. Czerwona | Pudełko A) × P(Pudełko A | 1. Czerwona) + ...",
+          "P(2. Czerwona | 1. Czerwona) = (3/5)(1/3) + (2/5)(2/9) + (4/5)(4/9)",
+          "= 3/15 + 4/45 + 16/45",
+          "= 9/45 + 4/45 + 16/45 = 29/45"
+        ],
+        "answer": "Prawdopodobieństwo, że druga kulka również jest czerwona, wynosi 29/45. Używając twierdzenia Bayesa, po wylosowaniu pierwszej czerwonej kulki, zaktualizowane prawdopodobieństwa dla każdego pudełka to: P(A|Czerwona)=1/3, P(B|Czerwona)=2/9, P(C|Czerwona)=4/9. Następnie P(2. Czerwona|1. Czerwona) = (3/5)(1/3) + (2/5)(2/9) + (4/5)(4/9) = 9/45 + 4/45 + 16/45 = 29/45."
+      }
+    },
+    {
+      "id": "extreme_task_4",
+      "difficulty": "extreme",
+      "type": "geometric_series_with_twist",
+      "failure_mechanisms": ["requires_careful_case_analysis", "divergence_vs_convergence", "algebraic_manipulation"],
+      "english": {
+        "problem": "Consider the infinite sum S = 1 + 2x + 3x² + 4x³ + 5x⁴ + ... where x is a real number. (a) For what values of x does this series converge? (b) When the series converges, find a closed-form expression for S in terms of x. (c) Using your formula, calculate the exact value of S when x = 1/2. Show all derivation steps including how you handle the infinite series.",
+        "solution_steps": [
+          "Part (a): Series is Σ(n=1 to ∞) n·xⁿ⁻¹ = Σ(n=1 to ∞) n·xⁿ⁻¹",
+          "Actually, S = Σ(n=1 to ∞) n·xⁿ⁻¹. Let me rewrite: S = 1 + 2x + 3x² + 4x³ + ...",
+          "This is Σ(n=1 to ∞) n·xⁿ⁻¹",
+          "Using ratio test: lim(n→∞) |(n+1)xⁿ / (n·xⁿ⁻¹)| = lim(n→∞) |(n+1)x/n| = |x|",
+          "Series converges when |x| < 1",
+          "",
+          "Part (b): Finding closed form for |x| < 1",
+          "Method 1: Recognize S as derivative of geometric series",
+          "We know: Σ(n=0 to ∞) xⁿ = 1/(1-x) for |x| < 1",
+          "Taking derivative: Σ(n=1 to ∞) n·xⁿ⁻¹ = d/dx[1/(1-x)] = 1/(1-x)²",
+          "Therefore: S = 1/(1-x)²",
+          "",
+          "Method 2: Algebraic manipulation (verification)",
+          "S = 1 + 2x + 3x² + 4x³ + ...",
+          "xS = x + 2x² + 3x³ + 4x⁴ + ...",
+          "S - xS = 1 + x + x² + x³ + ... = 1/(1-x)",
+          "S(1-x) = 1/(1-x)",
+          "S = 1/(1-x)²",
+          "",
+          "Part (c): Calculate S when x = 1/2",
+          "S = 1/(1-1/2)² = 1/(1/2)² = 1/(1/4) = 4",
+          "",
+          "Verification: 1 + 2(1/2) + 3(1/4) + 4(1/8) + 5(1/16) + ...",
+          "= 1 + 1 + 3/4 + 1/2 + 5/16 + ... → 4"
+        ],
+        "answer": "(a) The series converges for |x| < 1 (i.e., -1 < x < 1). (b) The closed-form expression is S = 1/(1-x)². This can be derived by recognizing S as the derivative of the geometric series Σxⁿ = 1/(1-x). (c) When x = 1/2, S = 1/(1-1/2)² = 1/(1/2)² = 4."
+      },
+      "polish": {
+        "problem": "Rozważ nieskończoną sumę S = 1 + 2x + 3x² + 4x³ + 5x⁴ + ... gdzie x jest liczbą rzeczywistą. (a) Dla jakich wartości x ten szereg jest zbieżny? (b) Gdy szereg jest zbieżny, znajdź wyrażenie w postaci zamkniętej dla S w zależności od x. (c) Używając swojego wzoru, oblicz dokładną wartość S, gdy x = 1/2. Pokaż wszystkie kroki wyprowadzenia, włączając sposób, w jaki radzisz sobie z nieskończonym szeregiem.",
+        "solution_steps": [
+          "Część (a): Szereg to Σ(n=1 do ∞) n·xⁿ⁻¹",
+          "S = 1 + 2x + 3x² + 4x³ + ...",
+          "Używając testu ilorazowego: lim(n→∞) |(n+1)xⁿ / (n·xⁿ⁻¹)| = lim(n→∞) |(n+1)x/n| = |x|",
+          "Szereg jest zbieżny, gdy |x| < 1",
+          "",
+          "Część (b): Znajdowanie postaci zamkniętej dla |x| < 1",
+          "Metoda 1: Rozpoznaj S jako pochodną szeregu geometrycznego",
+          "Wiemy: Σ(n=0 do ∞) xⁿ = 1/(1-x) dla |x| < 1",
+          "Biorąc pochodną: Σ(n=1 do ∞) n·xⁿ⁻¹ = d/dx[1/(1-x)] = 1/(1-x)²",
+          "Zatem: S = 1/(1-x)²",
+          "",
+          "Metoda 2: Manipulacja algebraiczna (weryfikacja)",
+          "S = 1 + 2x + 3x² + 4x³ + ...",
+          "xS = x + 2x² + 3x³ + 4x⁴ + ...",
+          "S - xS = 1 + x + x² + x³ + ... = 1/(1-x)",
+          "S(1-x) = 1/(1-x)",
+          "S = 1/(1-x)²",
+          "",
+          "Część (c): Oblicz S, gdy x = 1/2",
+          "S = 1/(1-1/2)² = 1/(1/2)² = 1/(1/4) = 4",
+          "",
+          "Weryfikacja: 1 + 2(1/2) + 3(1/4) + 4(1/8) + 5(1/16) + ...",
+          "= 1 + 1 + 3/4 + 1/2 + 5/16 + ... → 4"
+        ],
+        "answer": "(a) Szereg jest zbieżny dla |x| < 1 (tj. -1 < x < 1). (b) Wyrażenie w postaci zamkniętej to S = 1/(1-x)². Można to wyprowadzić, rozpoznając S jako pochodną szeregu geometrycznego Σxⁿ = 1/(1-x). (c) Gdy x = 1/2, S = 1/(1-1/2)² = 1/(1/2)² = 4."
+      }
+    }
+  ],
+  "metadata": {
+    "created": "2025-11-04",
+    "purpose": "Testing mathematical reasoning with extreme difficulty to maximize failure probability and expose language differences",
+    "design_principles": [
+      "Misleading information and red herrings",
+      "Counterintuitive results",
+      "Impossible problems (to test error detection)",
+      "Multi-layer conditional reasoning",
+      "Requires advanced techniques (Bayes, calculus, proof by contradiction)"
+    ],
+    "expected_outcomes": [
+      "Higher error rates",
+      "Potential language-dependent performance differences",
+      "Test ability to detect impossible problems",
+      "Test resistance to misleading problem statements"
+    ]
+  }
+}
