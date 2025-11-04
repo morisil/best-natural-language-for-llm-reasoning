@@ -1,0 +1,167 @@
+{
+  "description": "Synthetic dataset for testing complex mathematical reasoning in English and Polish",
+  "tasks": [
+    {
+      "id": "task_1",
+      "difficulty": "hard",
+      "type": "number_theory_with_constraints",
+      "english": {
+        "problem": "A mathematician is studying prime numbers. She notices that when she takes three consecutive odd numbers and multiplies them together, then adds the middle number, she gets a result that's always divisible by a certain number. For example: (3 × 5 × 7) + 5 = 105 + 5 = 110. She tests this with (11 × 13 × 15) + 13 = 2145 + 13 = 2158. What number always divides the result, and why does this pattern hold? Prove your answer algebraically.",
+        "solution_steps": [
+          "Let the three consecutive odd numbers be (2n-1), (2n+1), (2n+3) where n ≥ 1",
+          "Product: (2n-1)(2n+1)(2n+3) = (4n²-1)(2n+3) = 8n³ + 12n² - 2n - 3",
+          "Add middle number: 8n³ + 12n² - 2n - 3 + (2n+1) = 8n³ + 12n² - 2",
+          "Factor: 8n³ + 12n² - 2 = 2(4n³ + 6n² - 1)",
+          "Further analysis shows this is always divisible by 2",
+          "The answer is 2 (always even)"
+        ],
+        "answer": "The result is always divisible by 2. Algebraically: If we let the consecutive odd numbers be (2n-1), (2n+1), (2n+3), their product plus the middle number equals 2(4n³ + 6n² - 1), which is always even."
+      },
+      "polish": {
+        "problem": "Matematyczka bada liczby pierwsze. Zauważa, że gdy bierze trzy kolejne liczby nieparzyste, mnoży je przez siebie, a następnie dodaje środkową liczbę, otrzymuje wynik, który zawsze jest podzielny przez pewną liczbę. Na przykład: (3 × 5 × 7) + 5 = 105 + 5 = 110. Testuje to z (11 × 13 × 15) + 13 = 2145 + 13 = 2158. Jaka liczba zawsze dzieli wynik i dlaczego ten wzorzec się utrzymuje? Udowodnij swoją odpowiedź algebraicznie.",
+        "solution_steps": [
+          "Niech trzy kolejne liczby nieparzyste to (2n-1), (2n+1), (2n+3) gdzie n ≥ 1",
+          "Iloczyn: (2n-1)(2n+1)(2n+3) = (4n²-1)(2n+3) = 8n³ + 12n² - 2n - 3",
+          "Dodaj środkową liczbę: 8n³ + 12n² - 2n - 3 + (2n+1) = 8n³ + 12n² - 2",
+          "Faktoryzacja: 8n³ + 12n² - 2 = 2(4n³ + 6n² - 1)",
+          "Dalsza analiza pokazuje, że jest to zawsze podzielne przez 2",
+          "Odpowiedź to 2 (zawsze parzyste)"
+        ],
+        "answer": "Wynik jest zawsze podzielny przez 2. Algebraicznie: Jeśli oznaczymy kolejne liczby nieparzyste jako (2n-1), (2n+1), (2n+3), ich iloczyn plus środkowa liczba równa się 2(4n³ + 6n² - 1), co jest zawsze parzyste."
+      }
+    },
+    {
+      "id": "task_2",
+      "difficulty": "hard",
+      "type": "optimization_with_constraints",
+      "english": {
+        "problem": "A rectangular garden has a perimeter of 100 meters. Inside this garden, there are two square flower beds. The first square has a side length equal to the width of the garden. The second square has a side length equal to half the length of the garden. If the total area of both squares is 625 square meters, what are the dimensions of the garden? Show all your reasoning steps.",
+        "solution_steps": [
+          "Let width = w and length = l",
+          "Perimeter: 2(w + l) = 100, so w + l = 50",
+          "First square area: w²",
+          "Second square area: (l/2)² = l²/4",
+          "Total: w² + l²/4 = 625",
+          "From perimeter: l = 50 - w",
+          "Substitute: w² + (50-w)²/4 = 625",
+          "Multiply by 4: 4w² + (50-w)² = 2500",
+          "Expand: 4w² + 2500 - 100w + w² = 2500",
+          "Simplify: 5w² - 100w = 0",
+          "Factor: 5w(w - 20) = 0",
+          "Solutions: w = 0 (invalid) or w = 20",
+          "Therefore: w = 20m, l = 30m"
+        ],
+        "answer": "The garden dimensions are 20 meters (width) by 30 meters (length). We can verify: perimeter = 2(20+30) = 100m ✓, and square areas = 20² + 15² = 400 + 225 = 625m² ✓"
+      },
+      "polish": {
+        "problem": "Prostokątny ogród ma obwód 100 metrów. Wewnątrz tego ogrodu znajdują się dwa kwadratowe klomby. Pierwszy kwadrat ma długość boku równą szerokości ogrodu. Drugi kwadrat ma długość boku równą połowie długości ogrodu. Jeśli całkowita powierzchnia obu kwadratów wynosi 625 metrów kwadratowych, jakie są wymiary ogrodu? Pokaż wszystkie kroki rozumowania.",
+        "solution_steps": [
+          "Niech szerokość = w i długość = l",
+          "Obwód: 2(w + l) = 100, więc w + l = 50",
+          "Powierzchnia pierwszego kwadratu: w²",
+          "Powierzchnia drugiego kwadratu: (l/2)² = l²/4",
+          "Suma: w² + l²/4 = 625",
+          "Z obwodu: l = 50 - w",
+          "Podstaw: w² + (50-w)²/4 = 625",
+          "Pomnóż przez 4: 4w² + (50-w)² = 2500",
+          "Rozwiń: 4w² + 2500 - 100w + w² = 2500",
+          "Uprość: 5w² - 100w = 0",
+          "Faktoryzuj: 5w(w - 20) = 0",
+          "Rozwiązania: w = 0 (nieprawidłowe) lub w = 20",
+          "Zatem: w = 20m, l = 30m"
+        ],
+        "answer": "Wymiary ogrodu to 20 metrów (szerokość) na 30 metrów (długość). Możemy zweryfikować: obwód = 2(20+30) = 100m ✓, oraz powierzchnie kwadratów = 20² + 15² = 400 + 225 = 625m² ✓"
+      }
+    },
+    {
+      "id": "task_3",
+      "difficulty": "very_hard",
+      "type": "combinatorial_reasoning",
+      "english": {
+        "problem": "In a chess tournament, 8 players compete in a round-robin format (everyone plays everyone once). After all games are played, it's observed that: (1) No two players have the same number of points, (2) The player in 4th place has exactly 4 points, (3) There were no draws in any game. A win gives 1 point, a loss gives 0 points. How many total games did the player in 1st place win? Explain your complete reasoning process.",
+        "solution_steps": [
+          "Total games in round-robin with 8 players: C(8,2) = 28 games",
+          "Each game awards exactly 1 point total (no draws)",
+          "Total points distributed: 28 points",
+          "With 8 players and distinct scores, the scores must be 0,1,2,3,4,5,6,7 in some order",
+          "Sum check: 0+1+2+3+4+5+6+7 = 28 ✓",
+          "Player in 4th place has 4 points",
+          "Since each player plays 7 games, maximum possible is 7 wins",
+          "Ranking by points (descending): 1st has most points, 8th has least",
+          "For distinct scores from 0-7: 1st place = 7, 2nd = 6, 3rd = 5, 4th = 4, 5th = 3, 6th = 2, 7th = 1, 8th = 0",
+          "Therefore, 1st place won 7 games (all of them)"
+        ],
+        "answer": "The player in 1st place won all 7 of their games. Since there are no draws and scores must be distinct with 4th place having exactly 4 points, the only valid distribution is 7,6,5,4,3,2,1,0, making the 1st place player undefeated."
+      },
+      "polish": {
+        "problem": "W turnieju szachowym 8 graczy rywalizuje w formacie każdy z każdym (wszyscy grają ze wszystkimi raz). Po rozegraniu wszystkich gier obserwuje się, że: (1) Żaden dwóch graczy nie ma tej samej liczby punktów, (2) Gracz na 4. miejscu ma dokładnie 4 punkty, (3) W żadnej grze nie było remisów. Wygrana daje 1 punkt, przegrana daje 0 punktów. Ile łącznie gier wygrał gracz na 1. miejscu? Wyjaśnij swój pełny proces rozumowania.",
+        "solution_steps": [
+          "Łączna liczba gier w systemie każdy z każdym z 8 graczami: C(8,2) = 28 gier",
+          "Każda gra przyznaje dokładnie 1 punkt łącznie (brak remisów)",
+          "Łączna liczba rozdanych punktów: 28 punktów",
+          "Z 8 graczami i różnymi wynikami, wyniki muszą być 0,1,2,3,4,5,6,7 w jakiejś kolejności",
+          "Sprawdzenie sumy: 0+1+2+3+4+5+6+7 = 28 ✓",
+          "Gracz na 4. miejscu ma 4 punkty",
+          "Ponieważ każdy gracz rozgrywa 7 gier, maksimum to 7 wygranych",
+          "Ranking według punktów (malejąco): 1. miejsce ma najwięcej punktów, 8. najmniej",
+          "Dla różnych wyników od 0-7: 1. miejsce = 7, 2. = 6, 3. = 5, 4. = 4, 5. = 3, 6. = 2, 7. = 1, 8. = 0",
+          "Zatem 1. miejsce wygrało 7 gier (wszystkie)"
+        ],
+        "answer": "Gracz na 1. miejscu wygrał wszystkie 7 swoich gier. Ponieważ nie ma remisów, a wyniki muszą być różne z 4. miejscem mającym dokładnie 4 punkty, jedyny prawidłowy rozkład to 7,6,5,4,3,2,1,0, co czyni gracza z 1. miejsca niepokonanym."
+      }
+    },
+    {
+      "id": "task_4",
+      "difficulty": "very_hard",
+      "type": "algebraic_proof",
+      "english": {
+        "problem": "A sequence is defined as follows: a₁ = 2, a₂ = 5, and for n ≥ 1: aₙ₊₂ = 3aₙ₊₁ - 2aₙ. Find a closed-form formula for aₙ and prove it works using mathematical induction. Then calculate a₁₀.",
+        "solution_steps": [
+          "First, find the pattern by calculating several terms:",
+          "a₁ = 2, a₂ = 5",
+          "a₃ = 3(5) - 2(2) = 15 - 4 = 11",
+          "a₄ = 3(11) - 2(5) = 33 - 10 = 23",
+          "a₅ = 3(23) - 2(11) = 69 - 22 = 47",
+          "Pattern recognition: differences are 3, 6, 12, 24... (powers of 2 times 3)",
+          "Hypothesis: aₙ = 3·2ⁿ⁻¹ - 1",
+          "Verify base cases: a₁ = 3·2⁰ - 1 = 3 - 1 = 2 ✓, a₂ = 3·2¹ - 1 = 6 - 1 = 5 ✓",
+          "Inductive step: Assume true for n and n+1, prove for n+2:",
+          "aₙ₊₂ = 3aₙ₊₁ - 2aₙ = 3(3·2ⁿ - 1) - 2(3·2ⁿ⁻¹ - 1)",
+          "= 9·2ⁿ - 3 - 3·2ⁿ + 2 = 6·2ⁿ - 1 = 3·2ⁿ⁺¹ - 1 ✓",
+          "Calculate a₁₀: a₁₀ = 3·2⁹ - 1 = 3·512 - 1 = 1536 - 1 = 1535"
+        ],
+        "answer": "The closed-form formula is aₙ = 3·2ⁿ⁻¹ - 1. This is proven by mathematical induction with base cases verified and the inductive step showing aₙ₊₂ = 3·2ⁿ⁺¹ - 1 from the recurrence relation. Therefore, a₁₀ = 1535."
+      },
+      "polish": {
+        "problem": "Ciąg jest zdefiniowany w następujący sposób: a₁ = 2, a₂ = 5, oraz dla n ≥ 1: aₙ₊₂ = 3aₙ₊₁ - 2aₙ. Znajdź wzór w postaci zamkniętej dla aₙ i udowodnij, że działa przy użyciu indukcji matematycznej. Następnie oblicz a₁₀.",
+        "solution_steps": [
+          "Najpierw znajdź wzorzec, obliczając kilka wyrazów:",
+          "a₁ = 2, a₂ = 5",
+          "a₃ = 3(5) - 2(2) = 15 - 4 = 11",
+          "a₄ = 3(11) - 2(5) = 33 - 10 = 23",
+          "a₅ = 3(23) - 2(11) = 69 - 22 = 47",
+          "Rozpoznanie wzorca: różnice to 3, 6, 12, 24... (potęgi 2 razy 3)",
+          "Hipoteza: aₙ = 3·2ⁿ⁻¹ - 1",
+          "Weryfikacja przypadków bazowych: a₁ = 3·2⁰ - 1 = 3 - 1 = 2 ✓, a₂ = 3·2¹ - 1 = 6 - 1 = 5 ✓",
+          "Krok indukcyjny: Załóżmy prawdziwość dla n i n+1, udowodnij dla n+2:",
+          "aₙ₊₂ = 3aₙ₊₁ - 2aₙ = 3(3·2ⁿ - 1) - 2(3·2ⁿ⁻¹ - 1)",
+          "= 9·2ⁿ - 3 - 3·2ⁿ + 2 = 6·2ⁿ - 1 = 3·2ⁿ⁺¹ - 1 ✓",
+          "Oblicz a₁₀: a₁₀ = 3·2⁹ - 1 = 3·512 - 1 = 1536 - 1 = 1535"
+        ],
+        "answer": "Wzór w postaci zamkniętej to aₙ = 3·2ⁿ⁻¹ - 1. Jest to udowodnione przez indukcję matematyczną z zweryfikowanymi przypadkami bazowymi i krokiem indukcyjnym pokazującym aₙ₊₂ = 3·2ⁿ⁺¹ - 1 z relacji rekurencyjnej. Zatem a₁₀ = 1535."
+      }
+    }
+  ],
+  "metadata": {
+    "created": "2025-11-04",
+    "purpose": "Testing mathematical reasoning capabilities in English vs Polish",
+    "inspired_by": "OneRuler benchmark (arxiv:2503.01996)",
+    "task_characteristics": [
+      "Multi-step reasoning required",
+      "Algebraic manipulation",
+      "Proof construction",
+      "Pattern recognition",
+      "Constraint satisfaction"
+    ]
+  }
+}
